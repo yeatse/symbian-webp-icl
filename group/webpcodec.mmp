@@ -1,0 +1,20 @@
+#include "../src/webpuids.hrh"
+
+TARGET			webpcodec.dll
+TARGETTYPE		PLUGIN
+UID				0x10009D8D KWebpCodecDllUidValue
+VENDORID		0
+CAPABILITY		ALL -TCB
+
+#include "libwebp.mmh"
+
+SOURCEPATH		../src
+SOURCE			webpproxy.cpp webpcodec.cpp webpalloc.cpp
+
+START RESOURCE	webpcodec.rss
+TARGET			webpcodec.rsc
+END
+
+LIBRARY			euser.lib gdi.lib fbscli.lib imageconversion.lib ecom.lib
+
+EPOCALLOWDLLDATA

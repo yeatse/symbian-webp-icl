@@ -1,0 +1,26 @@
+// libwebp and its build options, for the plugin and the test.
+USERINCLUDE		../src ../libwebp ../libwebp/src
+// The headers of the C library that libwebp includes, reduced to what it uses.
+SYSTEMINCLUDE	../compat /epoc32/include
+
+SOURCEPATH		../libwebp/src/dec
+SOURCE			alpha_dec.c buffer_dec.c frame_dec.c idec_dec.c io_dec.c quant_dec.c
+SOURCE			tree_dec.c vp8_dec.c vp8l_dec.c webp_dec.c
+SOURCEPATH		../libwebp/src/demux
+SOURCE			anim_decode.c demux.c
+SOURCEPATH		../libwebp/src/dsp
+SOURCE			alpha_processing.c cpu.c dec.c dec_clip_tables.c filters.c lossless.c armv6.c
+SOURCE			rescaler.c upsampling.c yuv.c
+SOURCEPATH		../libwebp/src/utils
+SOURCE			bit_reader_utils.c color_cache_utils.c filters_utils.c huffman_utils.c
+SOURCE			quant_levels_dec_utils.c random_utils.c rescaler_utils.c thread_utils.c utils.c
+
+MACRO			NDEBUG
+// Little-endian RGB565, as in EColor64K.
+MACRO			WEBP_SWAP_16BIT_CSP=1
+// The SIMD instructions of ARM11.
+MACRO			WEBP_USE_ARMV6
+
+ALWAYS_BUILD_AS_ARM
+OPTION_REPLACE	GCCE -O2 -O3
+OPTION			GCCE -fno-strict-aliasing -march=armv6 -mtune=arm1136j-s

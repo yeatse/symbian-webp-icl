@@ -1,0 +1,31 @@
+#include <ecom/registryinfo.rh>
+#include <icl/icl_uids.hrh>
+#include "webpuids.hrh"
+
+RESOURCE REGISTRY_INFO theInfo
+	{
+	dll_uid = KWebpCodecDllUidValue;
+	interfaces =
+		{
+		INTERFACE_INFO
+			{
+			interface_uid = KDecoderInterfaceUidValue;
+			implementations =
+				{
+				BINARY_IMPLEMENTATION_INFO
+					{
+					implementation_uid = KWebpDecoderImplementationUidValue;
+					version_no = 1;
+					display_name = "WebP";
+					// "RIFF????WEBP", with ? for any byte
+					default_data = {0x52, 0x49, 0x46, 0x46, 0x3F, 0x3F, 0x3F, 0x3F, 0x57, 0x45, 0x42, 0x50};
+					// 2 0x0000 KImageTypeWebpUidValue 0x00000000 0x00000000 1 .webp 1 image/webp 1 KSwCodecUidValue
+					opaque_data = {2, 0, 0, 0xE5, 0xEB, 0x0A, 0x03, 0, 0, 0, 0, 0, 0, 0, 0,
+						1, 0x2E, 0x77, 0x65, 0x62, 0x70, 0x0D,
+						1, 0x69, 0x6D, 0x61, 0x67, 0x65, 0x2F, 0x77, 0x65, 0x62, 0x70, 0x0D,
+						1, 0x10, 0x27, 0x37, 0xFB};
+					}
+				};
+			}
+		};
+	}

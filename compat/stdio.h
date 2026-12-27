@@ -1,0 +1,1 @@
+/* Only debug code of libwebp uses stdio. */

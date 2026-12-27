@@ -1,0 +1,16 @@
+TARGET			webptest.exe
+TARGETTYPE		EXE
+UID				0 0xE5EB0A10
+VENDORID		0
+CAPABILITY		None
+EPOCHEAPSIZE	0x100000 0x4000000
+EPOCSTACKSIZE	0x10000
+
+#include "libwebp.mmh"
+
+SOURCEPATH		../tests
+SOURCE			webptest.cpp
+SOURCEPATH		../src
+SOURCE			webpalloc.cpp
+
+LIBRARY			euser.lib efsrv.lib hal.lib

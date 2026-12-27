@@ -1,0 +1,9 @@
+#ifndef WEBPUIDS_HRH
+#define WEBPUIDS_HRH
+
+// UIDs from the range for development, which needs no allocation.
+#define KWebpCodecDllUidValue				0xE5EB0A01
+#define KWebpDecoderImplementationUidValue	0xE5EB0A02
+#define KImageTypeWebpUidValue				0xE5EB0A03
+
+#endif

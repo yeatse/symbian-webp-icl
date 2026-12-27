@@ -1,0 +1,8 @@
+; WebP image decoder for S60 5th Edition and later
+&EN
+#{"WebP image decoder"},(0xE5EB0A00),1,0,0,TYPE=SA
+%{"symbian-webp-icl"}
+:"symbian-webp-icl"
+[0x1028315F],0,0,0,{"S60ProductID"}
+"C:\S60\devices\S60_5th_Edition_SDK_v1.0\epoc32\release\gcce\urel\webpcodec.dll"-"!:\sys\bin\webpcodec.dll"
+"C:\S60\devices\S60_5th_Edition_SDK_v1.0\epoc32\data\Z\resource\plugins\webpcodec.rsc"-"!:\resource\plugins\webpcodec.rsc"

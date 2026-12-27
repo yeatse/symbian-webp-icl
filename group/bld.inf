@@ -1,0 +1,8 @@
+PRJ_PLATFORMS
+DEFAULT
+
+PRJ_MMPFILES
+webpcodec.mmp
+
+PRJ_TESTMMPFILES
+webptest.mmp
